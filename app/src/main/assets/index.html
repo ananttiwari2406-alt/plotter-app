@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plotter test</title>
+<style>body{font-family:sans-serif;padding:12px}button,input{font-size:16px;padding:10px;margin:4px 0;width:100%}pre{background:#111;color:#0f0;padding:8px;height:45vh;overflow:auto}</style></head>
+<body><h3>Plotter Bluetooth test</h3><button id="c">Connect</button>
+<input id="t" value="$$"><button id="s">Send</button><pre id="l"></pre>
+<script>
+var w,l=document.getElementById('l');function log(x){l.textContent+=x;l.scrollTop=l.scrollHeight}
+c.onclick=async function(){try{var p=await navigator.serial.requestPort();await p.open({baudRate:115200});
+w=p.writable.getWriter();var r=p.readable.getReader(),d=new TextDecoder();log('Connected\n');
+(async function(){for(;;){var x=await r.read();if(x.done)break;log(d.decode(x.value))}log('\nClosed\n')})();
+}catch(e){log('Error: '+e.message+'\n')}};
+s.onclick=function(){if(w){w.write(new TextEncoder().encode(t.value+'\n'));log('> '+t.value+'\n')}};
+</script></body></html>
